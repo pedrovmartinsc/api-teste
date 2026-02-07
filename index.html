@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="form">
+            <input type="text" id="cep" name="CEP">
+            <button>search</button>
+        </form>
+        <div id="result"></div>
+        <script>
+            const form = document.getElementById("form");
+            const result = document.getElementById("result");
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                // const cep = document.getElementById("cep").value;
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData); 
+                const fetchData = await fetch(`https://viacep.com.br/ws/${data.CEP}/json/`);
+                const cepInfo = await fetchData.json();
+                for (const key in cepInfo){
+                    result.innerHTML +=`<li>${key}: ${cepInfo[key]}</li>`
+                }
+                console.log(cepInfo["bairro"], cepInfo.bairro);
+            });
+           
+        </script>
+   
+</body>
+</html>
